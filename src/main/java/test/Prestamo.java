@@ -5,7 +5,6 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -98,7 +97,7 @@ public class Prestamo {
             // transacción: el INSERT y el UPDATE se guardan juntos o no se guarda ninguno
             conexion.setAutoCommit(false);
 
-            try (PreparedStatement insertarPrestamo = conexion.prepareStatement(sqlPrestamo, Statement.RETURN_GENERATED_KEYS);
+            try (PreparedStatement insertarPrestamo = conexion.prepareStatement(sqlPrestamo);
                  PreparedStatement actualizarEjemplar = conexion.prepareStatement(sqlEjemplar)) {
 
                 insertarPrestamo.setInt(1, idSocio);
@@ -115,10 +114,7 @@ public class Prestamo {
 
                 if (filasPrestamo == 1 && filasEjemplar == 1) {
                     conexion.commit();
-                    try (ResultSet claves = insertarPrestamo.getGeneratedKeys()) {
-                        claves.next();
-                        System.out.println("Préstamo registrado correctamente con ID " + claves.getInt(1) + ".");
-                    }
+                    System.out.println("Préstamo registrado correctamente.");
                 } else {
                     conexion.rollback();
                     System.out.println("No se pudo registrar el préstamo. No se guardó ningún cambio.");

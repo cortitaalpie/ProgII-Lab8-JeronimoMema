@@ -5,7 +5,6 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.Scanner;
 
@@ -69,7 +68,7 @@ public class Socio {
 
             String sql = "INSERT INTO SOCIO (nombre, DNI, telefono, fecha_alta) VALUES (?, ?, ?, ?)";
 
-            try (PreparedStatement instruccion = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            try (PreparedStatement instruccion = conexion.prepareStatement(sql)) {
                 instruccion.setString(1, nombre);
                 instruccion.setString(2, dni);
                 instruccion.setString(3, telefono);
@@ -78,10 +77,7 @@ public class Socio {
                 int resultado = instruccion.executeUpdate();
 
                 if (resultado == 1) {
-                    try (ResultSet claves = instruccion.getGeneratedKeys()) {
-                        claves.next();
-                        System.out.println("Socio agregado correctamente con ID " + claves.getInt(1) + ".");
-                    }
+                    System.out.println("Socio agregado correctamente.");
                 } else {
                     System.out.println("No se pudo agregar el socio.");
                 }
