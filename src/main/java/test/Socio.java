@@ -51,7 +51,7 @@ public class Socio {
                 "\nNombre: " + nombre +
                 "\nDNI: " + dni +
                 "\nTeléfono: " + telefono +
-                "\nFecha de alta: " + fechaAlta.format(Main.FORMATO_FECHA);
+                "\nFecha de alta: " + fechaAlta;
     }
 
     public static void agregar(Scanner sc, Connection conexion) {
@@ -65,7 +65,7 @@ public class Socio {
 
             String nombre = Main.leerTexto(sc, "Nombre: ");
             String telefono = Main.leerTexto(sc, "Teléfono: ");
-            LocalDate fechaAlta = Main.leerFecha(sc, "Fecha de alta (dd/mm/aaaa): ");
+            LocalDate fechaAlta = Main.leerFecha(sc, "Fecha de alta (aaaa-mm-dd): ");
 
             String sql = "INSERT INTO SOCIO (nombre, DNI, telefono, fecha_alta) VALUES (?, ?, ?, ?)";
 

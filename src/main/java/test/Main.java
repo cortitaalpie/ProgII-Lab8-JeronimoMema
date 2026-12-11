@@ -3,14 +3,10 @@ package test;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
-import java.time.format.ResolverStyle;
 import java.util.Scanner;
 
 public class Main {
-
-    static final DateTimeFormatter FORMATO_FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
     public static void main(String[] args) {
 
@@ -228,9 +224,9 @@ public class Main {
         while (true) {
             String texto = leerTexto(sc, mensaje);
             try {
-                return LocalDate.parse(texto, FORMATO_FECHA);
+                return LocalDate.parse(texto);
             } catch (DateTimeParseException e) {
-                System.out.println("Fecha inválida. Use el formato dd/mm/aaaa.");
+                System.out.println("Fecha inválida. Use el formato aaaa-mm-dd.");
             }
         }
     }

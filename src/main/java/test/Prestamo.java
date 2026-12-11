@@ -85,8 +85,8 @@ public class Prestamo {
                 return;
             }
 
-            LocalDate fechaPrestamo = Main.leerFecha(sc, "Fecha del préstamo (dd/mm/aaaa): ");
-            LocalDate fechaPrevista = Main.leerFecha(sc, "Fecha prevista de devolución (dd/mm/aaaa): ");
+            LocalDate fechaPrestamo = Main.leerFecha(sc, "Fecha del préstamo (aaaa-mm-dd): ");
+            LocalDate fechaPrevista = Main.leerFecha(sc, "Fecha prevista de devolución (aaaa-mm-dd): ");
             if (fechaPrevista.isBefore(fechaPrestamo)) {
                 System.out.println("La fecha prevista de devolución no puede ser anterior a la del préstamo.");
                 return;
@@ -146,7 +146,7 @@ public class Prestamo {
             }
 
             if (prestamo.getFechaDevolucionReal() != null) {
-                System.out.println("Este préstamo ya fue devuelto el " + prestamo.getFechaDevolucionReal().format(Main.FORMATO_FECHA) + ".");
+                System.out.println("Este préstamo ya fue devuelto el " + prestamo.getFechaDevolucionReal() + ".");
                 return;
             }
 
@@ -172,7 +172,7 @@ public class Prestamo {
 
                 if (filasPrestamo == 1 && filasEjemplar == 1) {
                     conexion.commit();
-                    System.out.println("Devolución registrada correctamente el " + hoy.format(Main.FORMATO_FECHA) + ".");
+                    System.out.println("Devolución registrada correctamente el " + hoy + ".");
                 } else {
                     conexion.rollback();
                     System.out.println("No se pudo registrar la devolución. No se guardó ningún cambio.");
@@ -234,7 +234,7 @@ public class Prestamo {
                         conjuntoResultados.getInt("id_prestamo"),
                         conjuntoResultados.getString("nombre"),
                         conjuntoResultados.getString("titulo"),
-                        conjuntoResultados.getDate("fecha_prestamo").toLocalDate().format(Main.FORMATO_FECHA));
+                        conjuntoResultados.getDate("fecha_prestamo").toLocalDate());
             }
         } catch (SQLException e) {
             System.out.println("Error al listar los préstamos: " + e.getMessage());
