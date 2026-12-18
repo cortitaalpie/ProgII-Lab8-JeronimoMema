@@ -21,20 +21,20 @@ El driver JDBC (`mysql-connector-j`) está declarado en el `pom.xml`: Maven lo d
    git clone https://github.com/cortitaalpie/ProgII-Lab8.git
    ```
 5. **Abrirlo en IntelliJ:** *File → Open* → elegir la carpeta del proyecto. IntelliJ lo reconoce como proyecto Maven y descarga el driver.
-6. **Ejecutar** la clase `test.Main`. Tiene que aparecer:
+6. **Ejecutar** la clase `biblioteca.test.Main`. Tiene que aparecer:
    ```
-   Conexión exitosa a la base de datos Biblioteca_DB.
+   Conexión exitosa a la base de datos.
    ```
 
 ### Datos de conexión
 
-Están todos en `src/main/java/test/Conexion.java`:
+Están todos en el método `conectar()` de `src/main/java/biblioteca/connection/ConnectionDB.java`:
 
-| Constante | Valor |
+| Dato | Valor |
 |---|---|
-| `URL_BASEDATOS` | `jdbc:mysql://localhost:3306/Biblioteca_DB` |
-| `USER` | `root` |
-| `PASS` | `""` (vacía, como viene XAMPP) |
+| URL | `jdbc:mysql://localhost/Biblioteca_DB` |
+| Usuario | `root` |
+| Contraseña | `""` (vacía, como viene XAMPP) |
 
 Si en otra PC cambian el usuario, la contraseña o el puerto, se modifican solo ahí.
 

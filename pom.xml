@@ -15,6 +15,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>11</maven.compiler.release>
-        <exec.mainClass>test.Main</exec.mainClass>
+        <exec.mainClass>biblioteca.test.Main</exec.mainClass>
     </properties>
 </project>
