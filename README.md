@@ -28,13 +28,13 @@ El driver JDBC (`mysql-connector-j`) está declarado en el `pom.xml`: Maven lo d
 
 ### Datos de conexión
 
-Están todos en el método `conectar()` de `src/main/java/biblioteca/connection/ConnectionDB.java`:
+Están todos en las constantes de `src/main/java/biblioteca/connection/ConnectionDB.java`:
 
-| Dato | Valor |
+| Constante | Valor |
 |---|---|
-| URL | `jdbc:mysql://localhost/Biblioteca_DB` |
-| Usuario | `root` |
-| Contraseña | `""` (vacía, como viene XAMPP) |
+| `URL_BASEDATOS` | `jdbc:mysql://localhost/Biblioteca_DB` |
+| `USER` | `root` |
+| `PASS` | `""` (vacía, como viene XAMPP) |
 
 Si en otra PC cambian el usuario, la contraseña o el puerto, se modifican solo ahí.
 
@@ -46,7 +46,7 @@ Si en otra PC cambian el usuario, la contraseña o el puerto, se modifican solo 
 |---|---|---|
 | `Communications link failure` | MySQL no está prendido. | Prender **MySQL** en el panel de XAMPP. |
 | XAMPP no puede prender MySQL ("Port 3306 in use") | Otro MySQL instalado (por ejemplo el servicio `MySQL80` de Windows) ya ocupa el puerto 3306. | Detener ese servicio: `services.msc` → `MySQL80` → **Detener**. O cambiar el puerto de XAMPP y el de `URL_BASEDATOS`. |
-| `Access denied for user 'root'@'localhost'` | En esa PC el usuario `root` tiene contraseña. | Poner la contraseña en `PASS` de `Conexion.java`. |
+| `Access denied for user 'root'@'localhost'` | En esa PC el usuario `root` tiene contraseña. | Poner la contraseña en `PASS` de `ConnectionDB.java`. |
 | `Unknown database 'biblioteca_db'` | La base no existe o tiene otro nombre. | Crearla con el nombre `Biblioteca_DB` (paso 2). En Linux/Mac las mayúsculas importan: tiene que ser exactamente `Biblioteca_DB`. |
 | `Table 'biblioteca_db.libro' doesn't exist` | El `.sql` se importó en otra base o la importación falló. | Entrar a `Biblioteca_DB` y volver a importar el `.sql` (paso 3). |
 | `Public Key Retrieval is not allowed` | Se usa un MySQL 8 con contraseña en lugar del MariaDB de XAMPP. | Usar XAMPP, o agregar `?allowPublicKeyRetrieval=true&useSSL=false` al final de `URL_BASEDATOS`. |

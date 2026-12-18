@@ -19,6 +19,9 @@ import java.sql.SQLException;
 public class ConnectionDB {
 
     static final String CONTROLADOR = "com.mysql.cj.jdbc.Driver";
+    static final String URL_BASEDATOS = "jdbc:mysql://localhost/Biblioteca_DB";
+    static final String USER = "root";
+    static final String PASS = "";
 
     public static Connection conectar() throws SQLException {
         Connection con = null;
@@ -29,7 +32,7 @@ public class ConnectionDB {
             System.out.println("Error: no se encontró el driver JDBC. Revise la dependencia del driver en el pom.xml.");
         }
 
-        con = DriverManager.getConnection("jdbc:mysql://localhost/Biblioteca_DB", "root", "");
+        con = DriverManager.getConnection(URL_BASEDATOS, USER, PASS);
         return con;
     }
 }
